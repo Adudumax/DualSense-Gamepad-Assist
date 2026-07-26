@@ -1,4 +1,4 @@
-# DualSense Gamepad Assist v1.0.0
+# DualSense Gamepad Assist v1.0.1
 
 Author: Adudumax
 
@@ -22,6 +22,8 @@ DualSense Gamepad Assist is an Assetto Corsa / CSP Gamepad FX script for PlaySta
 ## Notes
 
 Gyro steering depends on CSP exposing DualSense sensor data. If the current CSP environment does not provide DualSense gyro data, the UI will show it as unavailable and the script falls back to regular stick input without affecting vibration or adaptive-trigger feedback.
+
+For player-controlled gear changes with scripted clutch and downshift rev-matching, open advanced driving settings and set `Shifting mode` to `Manual`. Keep it at `AC Default` if you only want launch and stall-prevention auto clutch. Disable AC's built-in Automatic Shifting assist when using a custom shifting mode. A bound clutch button or axis can override scripted clutch input; if the unavailable message appears, remove that binding and reload the session.
 
 ## Credits
 

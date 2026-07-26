@@ -1,4 +1,4 @@
-DualSense Gamepad Assist v1.0.0
+DualSense Gamepad Assist v1.0.1
 作者：Adudumax
 
 1. 使用 USB 连接 DualSense 手柄。

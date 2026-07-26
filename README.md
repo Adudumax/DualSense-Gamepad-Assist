@@ -18,7 +18,7 @@
   <img alt="Assetto Corsa" src="https://img.shields.io/badge/Assetto%20Corsa-CSP-1f6feb?style=flat-square">
   <img alt="Gamepad FX" src="https://img.shields.io/badge/CSP-Gamepad%20FX-2ea043?style=flat-square">
   <img alt="DualSense" src="https://img.shields.io/badge/Controller-DualSense-8957e5?style=flat-square">
-  <img alt="Version" src="https://img.shields.io/badge/latest-v1.0.0-0a7cff?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/latest-v1.0.1-0a7cff?style=flat-square">
 </p>
 
 ---

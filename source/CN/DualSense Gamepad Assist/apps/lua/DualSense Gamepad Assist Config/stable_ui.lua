@@ -481,6 +481,15 @@ local function slider(key, label, minValue, maxValue, mult, format, disabled)
     if changed and not disabled then uiData[key] = value / mult end
 end
 
+local function dropdown(key, label, values, disabled)
+    local selectedIndex = math.clamp(uiData[key] + 1, 1, #values)
+    ui.setNextItemWidth(math.max(80, ui.availableSpaceX() - 12))
+    if disabled then ui.pushDisabled() end
+    local selection = ui.combo(string.format("%s：%s", label, values[selectedIndex]), selectedIndex, ui.ComboFlags.NoPreview, values)
+    if disabled then ui.popDisabled() end
+    if not disabled then uiData[key] = selection - 1 end
+end
+
 local function scaleSlider(id, label, mappings, maxValue)
     local anchor = mappings[1]
     local display = anchor.base > 0 and uiData[anchor.key] / anchor.base * 100 or 0
@@ -825,7 +834,22 @@ local function renderDrivingDetails()
         slider("maxSelfSteerAngle", "最大回正角度", 0, 90, 1, "%.0f°", gyroMode or not uiData.assistEnabled)
         slider("dampingStrength", "回正阻尼", 0, 100, 100, "%.0f%%", gyroMode or not uiData.assistEnabled)
     end
+
+    section("离合与换挡")
     checkbox("autoClutch", "启用自动离合")
+    dropdown("autoShiftingMode", "换挡模式", {"AC 默认", "手动", "自动"})
+    checkbox("autoShiftingCruise", "自动切换巡航模式", uiData.autoShiftingMode < 2)
+    slider("autoShiftingDownBias", "降挡倾向", 10, 90, 100, "%.0f%%", uiData.autoShiftingMode < 2)
+
+    if uiData.autoShiftingMode == 0 then
+        wrappedColorText("自动离合只负责起步和防熄火。手动换挡时若要使用自定义离合与补油，请选择“手动”。", muted)
+    else
+        wrappedColorText("“手动”保留手柄按键换挡并加入自定义离合和补油；“自动”还会代为选择挡位。使用这两种自定义模式时，请关闭 AC 内置“自动换挡”辅助。", warning)
+    end
+
+    if uiData.autoClutch or uiData.autoShiftingMode > 0 then
+        wrappedColorText("绑定的离合按钮或轴可能覆盖脚本输入。如出现不可用提示，请取消该离合绑定并重新载入赛道。", muted)
+    end
 end
 
 local function renderCompatibilityDetails()

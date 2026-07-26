@@ -481,6 +481,15 @@ local function slider(key, label, minValue, maxValue, mult, format, disabled)
     if changed and not disabled then uiData[key] = value / mult end
 end
 
+local function dropdown(key, label, values, disabled)
+    local selectedIndex = math.clamp(uiData[key] + 1, 1, #values)
+    ui.setNextItemWidth(math.max(80, ui.availableSpaceX() - 12))
+    if disabled then ui.pushDisabled() end
+    local selection = ui.combo(string.format("%s: %s", label, values[selectedIndex]), selectedIndex, ui.ComboFlags.NoPreview, values)
+    if disabled then ui.popDisabled() end
+    if not disabled then uiData[key] = selection - 1 end
+end
+
 local function scaleSlider(id, label, mappings, maxValue)
     local anchor = mappings[1]
     local display = anchor.base > 0 and uiData[anchor.key] / anchor.base * 100 or 0
@@ -825,7 +834,22 @@ local function renderDrivingDetails()
         slider("maxSelfSteerAngle", "Maximum self-centering angle", 0, 90, 1, "%.0f°", gyroMode or not uiData.assistEnabled)
         slider("dampingStrength", "Self-centering damping", 0, 100, 100, "%.0f%%", gyroMode or not uiData.assistEnabled)
     end
+
+    section("Clutch and shifting")
     checkbox("autoClutch", "Enable auto clutch")
+    dropdown("autoShiftingMode", "Shifting mode", {"AC Default", "Manual", "Automatic"})
+    checkbox("autoShiftingCruise", "Automatic cruise mode switching", uiData.autoShiftingMode < 2)
+    slider("autoShiftingDownBias", "Downshift bias", 10, 90, 100, "%.0f%%", uiData.autoShiftingMode < 2)
+
+    if uiData.autoShiftingMode == 0 then
+        wrappedColorText("Auto clutch handles launches and stall prevention only. Choose Manual for custom clutch and rev-matching during player-controlled gear changes.", muted)
+    else
+        wrappedColorText("Manual keeps gear selection on the controller and adds custom clutch and rev-matching. Automatic also chooses gears. Disable AC's built-in Automatic Shifting assist for either custom mode.", warning)
+    end
+
+    if uiData.autoClutch or uiData.autoShiftingMode > 0 then
+        wrappedColorText("A clutch button or axis can override scripted clutch control. If the unavailable message appears, remove that clutch binding and reload the session.", muted)
+    end
 end
 
 local function renderCompatibilityDetails()

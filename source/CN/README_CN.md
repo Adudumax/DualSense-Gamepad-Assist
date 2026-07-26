@@ -1,4 +1,4 @@
-# DualSense Gamepad Assist v1.0.0
+# DualSense Gamepad Assist v1.0.1
 
 作者：Adudumax
 
@@ -22,6 +22,8 @@ DualSense Gamepad Assist 是一个面向 Assetto Corsa / CSP 的 Gamepad FX 脚�
 ## 说明
 
 陀螺仪转向依赖 CSP 对 DualSense 传感器数据的读取。如果当前 CSP 环境没有提供 DualSense 陀螺仪数据，界面会显示不可用，脚本会回到普通摇杆输入，不会影响震动或自适应扳机反馈。
+
+如果希望在自己按键换挡时使用脚本离合和降挡补油，请在驾驶高级设置中把“换挡模式”设为“手动”。如果只需要起步和防熄火自动离合，则保留“AC 默认”。使用自定义换挡模式时，请关闭 AC 内置“自动换挡”辅助。绑定的离合按钮或轴可能覆盖脚本离合输入；如果出现不可用提示，请取消该绑定并重新载入赛道。
 
 ## 致谢
 

@@ -15,12 +15,12 @@ local CarPerformanceData = require "CarPerformanceData"
 
 local function runDualSenseTest(effect, message)
     dualSenseFeedback.test(effect)
-    ac.setMessage("DualSense Gamepad Assist 1.0.0", message)
+    ac.setMessage("DualSense Gamepad Assist 1.0.1", message)
 end
 
 local function runDualSenseNativeTest(effect, message)
     dualSenseFeedback.testNative(effect)
-    ac.setMessage("DualSense Gamepad Assist 1.0.0", message)
+    ac.setMessage("DualSense Gamepad Assist 1.0.1", message)
 end
 
 ac.onSharedEvent("DSGA_testDualSenseCurb", function()
